@@ -2,8 +2,8 @@
 
 build:
 	mkdir -p bin
-	go build -o bin/fstore-lake ./cmd/fstore-lake
-	go build -o bin/flsql ./cmd/flsql
+	go build -buildvcs=false -o bin/fstore-lake ./cmd/fstore-lake
+	go build -buildvcs=false -o bin/flsql ./cmd/flsql
 
 vet:
 	go vet ./...
