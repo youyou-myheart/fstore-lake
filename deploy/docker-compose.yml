@@ -1,0 +1,18 @@
+services:
+  fstore-lake:
+    build: ..
+    command:
+      - "--listen=:9400"
+      - "--pg-listen=:5432"
+    environment:
+      - FSTORE_MASTER=${FSTORE_MASTER:-}
+      - FSTORE_HOT_POOL=${FSTORE_HOT_POOL:-}
+      - FSTORE_COLD_POOL=${FSTORE_COLD_POOL:-}
+      - FSTREAM_URL=${FSTREAM_URL:-}
+      - FTSDB_URL=${FTSDB_URL:-}
+      - INDEXER_URL=${INDEXER_URL:-}
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN:-}
+    ports:
+      - "9400:9400"
+      - "5432:5432"
+    restart: unless-stopped

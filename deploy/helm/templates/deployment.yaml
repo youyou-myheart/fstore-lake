@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-fstore-lake
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-fstore-lake
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-fstore-lake
+    spec:
+      containers:
+        - name: fstore-lake
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          args:
+            - "--listen=:{{ .Values.ports.http }}"
+            - "--pg-listen=:{{ .Values.ports.pgwire }}"
+            - "--fstore-master={{ .Values.fstore.master }}"
+            - "--fstore-hot-pool={{ .Values.fstore.hotPool }}"
+            - "--fstore-cold-pool={{ .Values.fstore.coldPool }}"
+            - "--fstream-url={{ .Values.federation.fstreamURL }}"
+            - "--ftsdb-url={{ .Values.federation.ftsdbURL }}"
+            - "--indexer-url={{ .Values.federation.indexerURL }}"
+          ports:
+            - name: http
+              containerPort: {{ .Values.ports.http }}
+            - name: pgwire
+              containerPort: {{ .Values.ports.pgwire }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: {{ .Values.ports.http }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-fstore-lake
+spec:
+  selector:
+    app: {{ .Release.Name }}-fstore-lake
+  ports:
+    - name: http
+      port: {{ .Values.ports.http }}
+    - name: pgwire
+      port: {{ .Values.ports.pgwire }}

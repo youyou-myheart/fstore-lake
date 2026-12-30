@@ -1,0 +1,19 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/youyou-myheart/fstore-lake
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+fstore:
+  master: "fstore-master:8100"
+  hotPool: "default"
+  coldPool: "ec_cold"
+
+federation:
+  fstreamURL: "http://fstream:9200"
+  ftsdbURL: "http://ftsdb:9300"
+  indexerURL: "http://fos-indexer:9107"
+
+ports:
+  http: 9400
+  pgwire: 5432

@@ -1,0 +1,25 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    container:
+      image: golang:1.24-bookworm
+    env:
+      GOPROXY: "https://proxy.golang.org,direct"
+      PIPELINE_IN_CONTAINER: "1"
+      GOWORK: "off"
+      CGO_ENABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Full CI Pipeline in Docker Linux (Vet + UT + E2E + Fault + Gate + Bench)
+        run: bash scripts/run_pipeline.sh
+      - name: Build Linux Binaries
+        run: make build
